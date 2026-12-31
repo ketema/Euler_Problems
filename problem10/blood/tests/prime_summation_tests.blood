@@ -1,0 +1,91 @@
+namespace prime_summation
+
+// Tests for Euler problem 10 (summation of primes). Behavior only; see requirements/TSR.md.
+
+/// Five-point failure message: what failed, why, expected, actual, guidance.
+fn five_point(name: str, why: str, expected: str, actual: str, guidance: str) -> str {
+    "\n1. FAILED: $name\n2. WHY: $why\n3. EXPECTED: $expected\n4. ACTUAL: $actual\n5. GUIDANCE: $guidance\n"
+}
+
+/// Independent oracle: trial division, sharing nothing with the code under test.
+fn oracle_is_prime(n: u64) -> bool {
+    if n < 2 { return false }
+    for d in 2..n {
+        if n % d == 0 { return false }
+    }
+    true
+}
+
+fn expect_sum(name: str, why: str, limit: u64, want: u64) needs { std.test.Asserts } {
+    let got = sum_primes_below(Limit(limit))
+    if got != want {
+        std.test.fail_msg(five_point(
+            name, why,
+            "sum_primes_below(${limit}) returns ${want}",
+            "returned ${got}",
+            "Add up every prime strictly below the limit, and nothing else."
+        ))
+    }
+}
+
+test "TC-001 worked example" {
+    expect_sum("TC-001 worked example", "REQ-001 and REQ-002: 2 + 3 + 5 + 7 = 17", 10, 17)
+}
+
+test "TC-002 empty ranges" {
+    expect_sum("TC-002 limit 0", "POST-1: no prime is below 0", 0, 0)
+    expect_sum("TC-002 limit 1", "POST-1: no prime is below 1", 1, 0)
+    expect_sum("TC-002 limit 2", "POST-1: 2 is not below 2", 2, 0)
+}
+
+test "TC-003 bound is exclusive" {
+    expect_sum("TC-003 limit 3", "REQ-001: only 2 is below 3", 3, 2)
+    expect_sum("TC-003 limit 7", "REQ-001: a prime limit is excluded, 2 + 3 + 5", 7, 10)
+    expect_sum("TC-003 limit 8", "REQ-001: 7 is below 8, 2 + 3 + 5 + 7", 8, 17)
+}
+
+test "TC-004 final answer" {
+    expect_sum("TC-004 final answer", "REQ-003: Project Euler answer below two million", 2_000_000, 142_913_828_922)
+}
+
+test "TC-005 agrees with trial division" {
+    let want: u64 = 0
+    for n in 0..301 {
+        // `want` holds the sum of the primes below n at this point.
+        expect_sum("TC-005 oracle at limit ${n}", "POST-3: must equal an independent trial-division sum", n, want)
+        if oracle_is_prime(n) { want += n }
+    }
+}
+
+test "TC-006 step property" {
+    for n in 2..301 {
+        let before = sum_primes_below(Limit(n))
+        let after = sum_primes_below(Limit(n + 1))
+        let step: u64 = if oracle_is_prime(n) { n } else { 0 }
+        if after != before + step {
+            std.test.fail_msg(five_point(
+                "TC-006 step at ${n}",
+                "POST-2: raising the limit past n adds n when n is prime, and nothing otherwise",
+                "sum below ${n + 1} is the sum below ${n} plus ${step}",
+                "${before} became ${after}",
+                "Count each prime exactly once, as soon as the limit passes it."
+            ))
+        }
+    }
+}
+
+test "TC-007 bound of the domain" {
+    let top: u64 = 5_000_000
+    if Limit.check(top).is_none() {
+        std.test.fail_msg(five_point(
+            "TC-007 largest accepted limit", "PRE-1: 5000000 is inside the domain",
+            "Limit.check(5000000) is .Some", "it was .None", "Accept a limit of exactly 5000000."
+        ))
+    }
+    if Limit.check(top + 1).is_some() {
+        std.test.fail_msg(five_point(
+            "TC-007 first rejected limit", "PRE-1 and REQ-004: 5000001 is outside the domain",
+            "Limit.check(5000001) is .None", "it was .Some", "Reject every limit above 5000000."
+        ))
+    }
+}
