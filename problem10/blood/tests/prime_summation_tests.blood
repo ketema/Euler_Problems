@@ -62,30 +62,24 @@ test "TC-006 step property" {
         let before = sum_primes_below(Limit(n))
         let after = sum_primes_below(Limit(n + 1))
         let step: u64 = if oracle_is_prime(n) { n } else { 0 }
-        if after != before + step {
-            std.test.fail_msg(five_point(
-                "TC-006 step at ${n}",
-                "POST-2: raising the limit past n adds n when n is prime, and nothing otherwise",
-                "sum below ${n + 1} is the sum below ${n} plus ${step}",
-                "${before} became ${after}",
-                "Count each prime exactly once, as soon as the limit passes it."
-            ))
-        }
+        std.test.assert_eq(five_point(
+            "TC-006 step at ${n}",
+            "POST-2: raising the limit past n adds n when n is prime, and nothing otherwise",
+            "sum below ${n + 1} is the sum below ${n} plus ${step}",
+            "${before} became ${after}",
+            "Count each prime exactly once, as soon as the limit passes it."
+        ), after, before + step)
     }
 }
 
 test "TC-007 bound of the domain" {
     let top: u64 = 5_000_000
-    if Limit.check(top).is_none() {
-        std.test.fail_msg(five_point(
-            "TC-007 largest accepted limit", "PRE-1: 5000000 is inside the domain",
-            "Limit.check(5000000) is .Some", "it was .None", "Accept a limit of exactly 5000000."
-        ))
-    }
-    if Limit.check(top + 1).is_some() {
-        std.test.fail_msg(five_point(
-            "TC-007 first rejected limit", "PRE-1 and REQ-004: 5000001 is outside the domain",
-            "Limit.check(5000001) is .None", "it was .Some", "Reject every limit above 5000000."
-        ))
-    }
+    std.test.assert_eq(five_point(
+        "TC-007 largest accepted limit", "PRE-1: 5000000 is inside the domain",
+        "Limit.check(5000000) is .Some", "it was .None", "Accept a limit of exactly 5000000."
+    ), Limit.check(top).is_some(), true)
+    std.test.assert_eq(five_point(
+        "TC-007 first rejected limit", "PRE-1 and REQ-004: 5000001 is outside the domain",
+        "Limit.check(5000001) is .None", "it was .Some", "Reject every limit above 5000000."
+    ), Limit.check(top + 1).is_none(), true)
 }
