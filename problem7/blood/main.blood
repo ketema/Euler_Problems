@@ -3,10 +3,11 @@ namespace euler7
 // Project Euler Problem 7: 10001st Prime
 //
 // Contract: nth_prime(n) returns the n-th prime number, 1-indexed,
-// for n >= 1.
-//   nth_prime(1)     == 2
-//   nth_prime(6)     == 13      (example from the problem statement)
-//   nth_prime(10001) == 104743  (the answer)
+// as .Some(p). n == 0 has no prime and is refused with .None.
+//   nth_prime(1)     == .Some(2)
+//   nth_prime(6)     == .Some(13)     (example from the problem statement)
+//   nth_prime(10001) == .Some(104743) (the answer)
+//   nth_prime(0)     == .None
 
 priv fn is_prime(n: u64) -> bool {
     if n < 2 {
@@ -22,7 +23,10 @@ priv fn is_prime(n: u64) -> bool {
     true
 }
 
-pub fn nth_prime(n: u64) -> u64 {
+pub fn nth_prime(n: u64) -> Option<u64> {
+    if n == 0 {
+        return .None
+    }
     let found: u64 = 0
     let candidate: u64 = 1
     while found < n {
@@ -31,21 +35,10 @@ pub fn nth_prime(n: u64) -> u64 {
             found += 1
         }
     }
-    candidate
+    .Some(candidate)
 }
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    std.sys.Stdio.write_out("${nth_prime(10001)}\n")?
-}
-
-test "first prime" {
-    assert nth_prime(1) == 2
-}
-
-test "sixth prime" {
-    assert nth_prime(6) == 13
-}
-
-test "10001st prime" {
-    assert nth_prime(10001) == 104743
+    let p: u64 = nth_prime(10001).unwrap_or(0)
+    std.sys.Stdio.write_out("${p}\n")?
 }

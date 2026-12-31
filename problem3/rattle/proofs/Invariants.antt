@@ -21,7 +21,9 @@ from Rattle.lpf.specs use IsLargestPrimeFactor, divides, prime
 -- Loop invariant for the trial-division loop (named after `d`, the
 -- first variable in its condition). Carries: the cofactor still
 -- divides the input, no prime smaller than d divides the cofactor,
--- `best` is 1 or a prime factor of the input, and every prime factor
+-- `best` is 1 or a prime factor of the input, `best` never exceeds
+-- the current divisor `d` (audit counterexample without it: n=12,
+-- m=4, d=2, best=3), and every prime factor
 -- of the input is either already <= best or still divides the
 -- cofactor. The measure is m - d: dividing shrinks m, incrementing
 -- shrinks the gap, and d <= m holds throughout.
@@ -30,6 +32,7 @@ largest_prime_factor = record {
   loop-d = λ now.
     2 ≤ now.d × now.d ≤ now.m × 1 ≤ now.m × divides now.m now.n
     × (now.best ≡ 1 ⊎ (prime now.best × divides now.best now.n))
+    × now.best ≤ now.d
     × ((q : ℕ) → prime q → divides q now.m → now.d ≤ q)
     × ((q : ℕ) → prime q → divides q now.n → q ≤ now.best ⊎ divides q now.m);
   loop-d-measure = λ now. now.m - now.d;
