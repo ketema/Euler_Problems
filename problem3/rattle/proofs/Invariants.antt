@@ -1,0 +1,36 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use
+    at_back, at_bound, at_front, at_set, at_set_other, at_set_same, at_take, drop_next, has_some,
+    swap_permutes, take_next
+from native.List use
+    elements, get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, get_or, lengths, replicate, set
+from std.List use Perm, append-nil, append_assoc, map, reverse
+use std.List.Perm
+from std.Path use ap, subst, sym, ◌∙◌
+
+from Rattle.lpf.crate.given use largest_prime_factor-given
+from Rattle.lpf.specs use IsLargestPrimeFactor, divides, prime
+
+-- Loop invariant for the trial-division loop (named after `d`, the
+-- first variable in its condition). Carries: the cofactor still
+-- divides the input, no prime smaller than d divides the cofactor,
+-- `best` is 1 or a prime factor of the input, and every prime factor
+-- of the input is either already <= best or still divides the
+-- cofactor. The measure is m - d: dividing shrinks m, incrementing
+-- shrinks the gap, and d <= m holds throughout.
+abbrev pub largest_prime_factor {𝓁} : largest_prime_factor-given {𝓁, _}
+largest_prime_factor = record {
+  loop-d = λ now.
+    2 ≤ now.d × now.d ≤ now.m × 1 ≤ now.m × divides now.m now.n
+    × (now.best ≡ 1 ⊎ (prime now.best × divides now.best now.n))
+    × ((q : ℕ) → prime q → divides q now.m → now.d ≤ q)
+    × ((q : ℕ) → prime q → divides q now.n → q ≤ now.best ⊎ divides q now.m);
+  loop-d-measure = λ now. now.m - now.d;
+}

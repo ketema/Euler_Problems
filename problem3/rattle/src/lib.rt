@@ -1,0 +1,36 @@
+// Project Euler Problem 3: Largest Prime Factor
+//
+// The prime factors of 13195 are 5, 7, 13 and 29.
+// What is the largest prime factor of the number 600851475143?
+//
+// Answer: 6857.
+
+#![targets("x86_64-linux")]
+
+/// Largest prime factor of `n`, for `n >= 2`.
+///
+/// Trial division: divide factors out of a shrinking cofactor `m`.
+/// Every prime smaller than the current divisor has already been
+/// divided out of `m`, so the first divisor found is prime, and the
+/// cofactor left when the loop ends is prime (or 1).
+#[total]
+pub fn largest_prime_factor(n: u64) -> u64
+    requires { 2 <= n }
+    ensures { specs.IsLargestPrimeFactor result n }
+{
+    let mut m = n;
+    let mut d: u64 = 2;
+    let mut best: u64 = 1;
+    while d <= m / d {
+        if m % d == 0 {
+            best = d;
+            m /= d;
+        } else {
+            d += 1;
+        }
+    }
+    if m > 1 {
+        best = m;
+    }
+    best
+}
