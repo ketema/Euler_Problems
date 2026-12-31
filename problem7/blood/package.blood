@@ -1,0 +1,5 @@
+Package {
+    name: "euler7"
+    version: "0.1.0"
+    entry: "euler7.main"
+}
