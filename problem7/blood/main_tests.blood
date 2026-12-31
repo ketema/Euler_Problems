@@ -1,0 +1,22 @@
+namespace euler7
+
+test "zeroth prime is refused" {
+    assert nth_prime(0) == .None
+}
+
+test "first ten primes" {
+    assert nth_prime(1) == .Some(2)
+    assert nth_prime(2) == .Some(3)
+    assert nth_prime(3) == .Some(5)
+    assert nth_prime(4) == .Some(7)
+    assert nth_prime(5) == .Some(11)
+    assert nth_prime(6) == .Some(13)
+    assert nth_prime(7) == .Some(17)
+    assert nth_prime(8) == .Some(19)
+    assert nth_prime(9) == .Some(23)
+    assert nth_prime(10) == .Some(29)
+}
+
+test "10001st prime" {
+    assert nth_prime(10001) == .Some(104743)
+}
