@@ -1,13 +1,12 @@
 //! Reads names from standard input, as in names.txt, and prints the total of their scores.
 
 #![targets("x86_64-linux")]
-#![unconfined]
 
 use names_scores::total_score;
 use std::io;
 
 /// Splitting the text is tested and not proved: the library doesn't say what `split` yields.
-#[partial]
+#[unconfined]
 fn main() -> u8 {
     let text = match io::read_to_string(io::stdin()) {
         Ok(text) => text,
