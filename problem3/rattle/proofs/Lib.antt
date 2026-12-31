@@ -17,9 +17,9 @@ from std.Path use ap, subst, sym, ◌∙◌
 
 from Rattle.core.specs.Lemmas.Auto use auto
 
-pub ruleset default_tactic = (auto)
-
 from Rattle.lpf.crate.needs use largest_prime_factor-loop-d-preserved-goal, largest_prime_factor-returns-goal
+
+pub ruleset default_tactic = (auto)
 
 pub largest_prime_factor-loop-d-preserved {𝓁} : largest_prime_factor-loop-d-preserved-goal {𝓁}
 largest_prime_factor-loop-d-preserved known = grind_qf
