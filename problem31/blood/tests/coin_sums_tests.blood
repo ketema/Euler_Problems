@@ -1,0 +1,91 @@
+namespace coin_sums
+
+test "0p: empty selection" {
+    let got = ways(0)
+    let want: u64 = 1
+    std.r#test.assert_eq("REQ-B2 0p: expected 1, got $got. Count the empty selection once.", got, want)
+}
+
+test "1p: smallest denomination" {
+    let got = ways(1)
+    let want: u64 = 1
+    std.r#test.assert_eq("REQ-B1 1p: expected 1, got $got. Count the single penny.", got, want)
+}
+
+test "2p: denomination boundary" {
+    let got = ways(2)
+    let want: u64 = 2
+    std.r#test.assert_eq("REQ-B1 2p: expected 2, got $got. Count both a 2p coin and two pennies.", got, want)
+}
+
+test "3p: order invariance" {
+    let got = ways(3)
+    let want: u64 = 2
+    std.r#test.assert_eq("REQ-B2 3p: expected 2, got $got. Count three pennies and the 1p plus 2p selection once each.", got, want)
+}
+
+test "4p: repeated coins" {
+    let got = ways(4)
+    let want: u64 = 3
+    std.r#test.assert_eq("REQ-B1 4p: expected 3, got $got. Include selections with repeated coins.", got, want)
+}
+
+test "5p: denomination boundary" {
+    let got = ways(5)
+    let want: u64 = 4
+    std.r#test.assert_eq("REQ-B1 5p: expected 4, got $got. Include the single 5p coin.", got, want)
+}
+
+test "10p: denomination boundary" {
+    let got = ways(10)
+    let want: u64 = 11
+    std.r#test.assert_eq("REQ-B1 10p: expected 11, got $got. Include the single 10p coin.", got, want)
+}
+
+test "20p: denomination boundary" {
+    let got = ways(20)
+    let want: u64 = 41
+    std.r#test.assert_eq("REQ-B1 20p: expected 41, got $got. Include the single 20p coin.", got, want)
+}
+
+test "50p: denomination boundary" {
+    let got = ways(50)
+    let want: u64 = 451
+    std.r#test.assert_eq("REQ-B1 50p: expected 451, got $got. Include the single 50p coin.", got, want)
+}
+
+test "99p: below one pound" {
+    let got = ways(99)
+    let want: u64 = 4366
+    std.r#test.assert_eq("REQ-B1 99p: expected 4366, got $got. Count only selections totaling exactly 99p.", got, want)
+}
+
+test "100p: denomination boundary" {
+    let got = ways(100)
+    let want: u64 = 4563
+    std.r#test.assert_eq("REQ-B1 100p: expected 4563, got $got. Include the single 100p coin.", got, want)
+}
+
+test "199p: below the target" {
+    let got = ways(199)
+    let want: u64 = 71898
+    std.r#test.assert_eq("REQ-B1 199p: expected 71898, got $got. Count selections totaling exactly 199p.", got, want)
+}
+
+test "200p: target and denomination boundary" {
+    let got = ways(200)
+    let want: u64 = 73682
+    std.r#test.assert_eq("REQ-B1 200p: expected 73682, got $got. Include the single 200p coin.", got, want)
+}
+
+test "201p: above the target" {
+    let got = ways(201)
+    let want: u64 = 75173
+    std.r#test.assert_eq("REQ-B1 201p: expected 75173, got $got. Include the 200p coin plus a penny once.", got, want)
+}
+
+test "255p: upper input bound" {
+    let got = ways(255)
+    let want: u64 = 219170
+    std.r#test.assert_eq("REQ-B1 255p: expected 219170, got $got. Count every unordered selection totaling exactly 255p.", got, want)
+}
