@@ -3,10 +3,7 @@
 From this folder with Blood 0.0.28 and Clang 19 on Linux (set `BLOOD_CC` to your Clang executable if it is not called `clang`):
 
 ```sh
-blood check
-blood lint
-blood test --engine vm
-blood test --engine native
+sh tests/check.sh  # check, lint, VM and native tests, exact stdout
 blood run
 ```
 

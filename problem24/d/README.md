@@ -3,11 +3,8 @@
 From this folder with LDC 1.41.0 (DMD 2.111.0) on Linux:
 
 ```sh
-out=$(mktemp -d)
-ldc2 -of="$out/tests" src/permutations.d tests/permutations_test.d
-"$out/tests"
-ldc2 -O -release -of="$out/answer" src/permutations.d src/main.d
-"$out/answer"
+sh tests/check.sh  # debug and release, including exact stdout
+ldc2 -i -Isrc -run src/main.d
 ```
 
 Expected output: `2783915460`. The tests are silent on success. See [the specification](requirements/TSR.md) for the one-based input contract.
