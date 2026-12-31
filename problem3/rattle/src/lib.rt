@@ -15,7 +15,7 @@
 /// cofactor left when the loop ends is prime (or 1).
 #[total]
 pub fn largest_prime_factor(n: u64) -> u64
-    requires { 2 <= n }
+    requires { 2 ≤ n }
     ensures { specs.IsLargestPrimeFactor result n }
 {
     let mut m = n;
