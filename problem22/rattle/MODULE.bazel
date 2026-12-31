@@ -1,0 +1,5 @@
+"""Project Euler 22 in Rattle. Pass --override_module=rattle=/path/to/rattle/rattle, since Rattle isn't in a registry."""
+
+module(name = "euler_22")
+
+bazel_dep(name = "rattle")

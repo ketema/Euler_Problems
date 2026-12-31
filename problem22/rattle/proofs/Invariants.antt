@@ -1,0 +1,20 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use suc
+from Rattle.names_scores.crate.given use name_value-given, total_in_order-given
+from Rattle.names_scores.specs use total, value
+from RattleGenerated.Prelude use length, ◌+◌, ◌≡◌
+
+-- What is summed so far, and what the rest is worth, make up the whole.
+abbrev pub name_value {𝓁} : name_value-given {𝓁, _}
+name_value = record {
+  loop-byte = λ now. now.sum + value now.byte-iterator ≡ value now.name.now;
+}
+
+abbrev pub total_in_order {𝓁} : total_in_order-given {𝓁, _}
+total_in_order = record {
+  loop-name = λ now.
+    (now.position + length now.name-iterator ≡ length now.names.now)
+    × (now.sum + total (suc now.position) now.name-iterator ≡ total 1 now.names.now);
+}

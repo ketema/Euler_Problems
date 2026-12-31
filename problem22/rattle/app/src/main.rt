@@ -1,0 +1,33 @@
+//! Reads names from standard input, as in names.txt, and prints the total of their scores.
+
+#![targets("x86_64-linux")]
+#![unconfined]
+
+use names_scores::total_score;
+use std::io;
+
+/// Splitting the text is tested and not proved: the library doesn't say what `split` yields.
+#[partial]
+fn main() -> u8 {
+    let text = match io::read_to_string(io::stdin()) {
+        Ok(text) => text,
+        Err(_) => {
+            eprintln!("names scores: standard input can't be read as text");
+            return 1;
+        }
+    };
+    let mut names: Vec<&str> = Vec::new();
+    for quoted in text.trim_end().split(',') {
+        names.push(quoted.trim_matches('"'));
+    }
+    match total_score(&mut names) {
+        Some(total) => {
+            println!("{total}");
+            0
+        }
+        None => {
+            eprintln!("names scores: the total needs more than 64 bits");
+            1
+        }
+    }
+}
