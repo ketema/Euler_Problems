@@ -2,7 +2,7 @@
 set -eu
 
 tmp=$(mktemp -d)
-trap 'rm -f "$tmp/want" "$tmp/got" "$tmp/tests" "$tmp/answer"; rmdir "$tmp"' 0
+trap 'rm -f "$tmp/want" "$tmp/got" "$tmp/tests" "$tmp/tests.o" "$tmp/answer" "$tmp/answer.o"; rmdir "$tmp"' 0
 trap 'exit 1' HUP INT TERM
 
 printf '%s\n' 2783915460 >"$tmp/want"
