@@ -1,0 +1,18 @@
+-- What the total of the name scores means. A name is the list of its bytes.
+from Prim.Native.Nat use suc
+from RattleGenerated.Prelude use List, [], cond, leb, ℕ, ◌&&◌, ◌*◌, ◌+◌, ◌-◌, ◌∷◌
+pub from Rattle.core.specs.Traits.Cmp use IsSorted, list_cmp, nat_cmp
+pub from std.List use Perm
+
+-- A = 1 to Z = 26. Any other byte is worth nothing.
+abbrev pub letter : ℕ → ℕ
+letter byte = cond (leb 65 byte && leb byte 90) (byte - 64) 0
+
+abbrev pub value : List ℕ → ℕ
+value [] = 0
+value (byte ∷ rest) = letter byte + value rest
+
+-- The scores of names whose first position is `position`.
+abbrev pub total : (position : ℕ) → List (List ℕ) → ℕ
+total _ [] = 0
+total position (name ∷ rest) = position * value name + total (suc position) rest
