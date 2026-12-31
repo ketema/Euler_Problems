@@ -4,7 +4,14 @@ import std.format : format;
 
 void check(uint size, uint rank, const(char)[] want)
 {
-    auto got = permutation(size, rank);
+    string got;
+    try
+        got = permutation(size, rank);
+    catch (Exception e)
+        throw new Exception(format(
+            "REQ-D1 size=%s rank=%s: expected '%s', got Exception: %s; return the exact one-based lexicographic ordering, including leading zeros.",
+            size, rank, want, e.msg), __FILE__, __LINE__, e);
+
     if (got != want)
         throw new Exception(format(
             "REQ-D1 size=%s rank=%s: expected '%s', got '%s'; return the exact one-based lexicographic ordering, including leading zeros.",
