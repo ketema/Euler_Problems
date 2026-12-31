@@ -1,0 +1,23 @@
+namespace prime_summation
+
+/// PRE-1: the type itself rejects a limit above five million.
+pub type Limit = u64 where self <= 5_000_000
+
+/// Sum of every prime strictly below `limit`, by the sieve of Eratosthenes.
+pub fn sum_primes_below(limit: Limit) -> u64
+    ensures { total => limit > 2 || total == 0 }
+{
+    let end: u64 = limit
+    let composite = Vec.filled(end, false)
+    let total: u64 = 0
+    for candidate in 2..end {
+        if composite[candidate] { continue }
+        total += candidate
+        let multiple = candidate * candidate
+        while multiple < end {
+            composite[multiple] = true
+            multiple += candidate
+        }
+    }
+    total
+}

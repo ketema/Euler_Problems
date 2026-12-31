@@ -1,0 +1,6 @@
+namespace prime_summation
+
+/// Prints the answer to Euler problem 10.
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${sum_primes_below(2_000_000)}\n")?
+}
