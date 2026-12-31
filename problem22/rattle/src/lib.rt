@@ -1,0 +1,58 @@
+//! Project Euler 22, names scores. `requirements/TSR.md` says what is asked, and `specs/Lib.antt` what the total means.
+
+#![targets("x86_64-linux")]
+
+/// The sum of a name's letters, with A = 1 to Z = 26, or `None` if it needs more than 64 bits.
+#[total]
+fn name_value(name: &str) -> Option<u64>
+    ensures fits { (n : ℕ) → result ≡ Some n → n ≡ specs.value name.now }
+    ensures overflow { result ≡ None → 2 ^ 64 ≤ specs.value name.now }
+{
+    let mut sum: u64 = 0;
+    for &byte in name.as_bytes() {
+        let letter = if byte >= 65 && byte <= 90 { (byte - 64) as u64 } else { 0 };
+        match sum.checked_add(letter) {
+            Some(next) => sum = next,
+            None => return None,
+        }
+    }
+    Some(sum)
+}
+
+/// The total of the scores, for names that are already in order.
+#[total]
+fn total_in_order(names: &[&str]) -> Option<u64>
+    ensures fits { (n : ℕ) → result ≡ Some n → n ≡ specs.total 1 names.now }
+    ensures overflow { result ≡ None → 2 ^ 64 ≤ specs.total 1 names.now }
+{
+    let mut sum: u64 = 0;
+    let mut position: u64 = 0;
+    for &name in names {
+        position += 1;
+        let value = match name_value(name) {
+            Some(value) => value,
+            None => return None,
+        };
+        let score = match position.checked_mul(value) {
+            Some(score) => score,
+            None => return None,
+        };
+        match sum.checked_add(score) {
+            Some(next) => sum = next,
+            None => return None,
+        }
+    }
+    Some(sum)
+}
+
+/// Sorts the names and totals their scores. It gives `None` only if the total needs more than 64 bits.
+#[total]
+pub fn total_score(names: &mut [&str]) -> Option<u64>
+    ensures permutes { specs.Perm names.old names.new }
+    ensures alphabetical { specs.IsSorted specs.alphabetically names.new }
+    ensures total { (n : ℕ) → result ≡ Some n → n ≡ specs.total 1 names.new }
+    ensures overflow { result ≡ None → 2 ^ 64 ≤ specs.total 1 names.new }
+{
+    names.sort_unstable();
+    total_in_order(names)
+}

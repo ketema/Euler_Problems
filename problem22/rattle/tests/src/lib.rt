@@ -1,0 +1,49 @@
+//! Checks the specified total against answers worked out by hand. The build proves the rest for every input.
+//! Assertions print no message here, so `../check.sh` explains a failure from the test's name.
+
+#![targets("x86_64-linux")]
+
+use names_scores::total_score;
+
+/// POST-3 (REQ-002, REQ-003): 3 + 15 + 12 + 9 + 14 = 53.
+#[test]
+fn tc_001_worked_example() {
+    let mut names = ["COLIN"];
+    assert!(total_score(&mut names) == Some(53));
+}
+
+/// POST-3 (REQ-003)
+#[test]
+fn tc_002_no_names() {
+    let mut names: [&str; 0] = [];
+    assert!(total_score(&mut names) == Some(0));
+}
+
+/// POST-2, POST-3 (REQ-001, REQ-003): 1 * 1 + 2 * 2. Without sorting it would be 4.
+#[test]
+fn tc_003_order_matters() {
+    let mut names = ["B", "A"];
+    assert!(total_score(&mut names) == Some(5));
+}
+
+/// POST-1, POST-2 (REQ-001)
+#[test]
+fn tc_004_names_are_left_sorted() {
+    let mut names = ["B", "A"];
+    let _ = total_score(&mut names);
+    assert!(names[0] == "A" && names[1] == "B");
+}
+
+/// POST-2, POST-3 (REQ-001): 1 * 1 + 2 * 3. The other order would give 5.
+#[test]
+fn tc_005_shorter_name_first() {
+    let mut names = ["AB", "A"];
+    assert!(total_score(&mut names) == Some(7));
+}
+
+/// POST-1, POST-3 (REQ-001, REQ-003): 1 + 2.
+#[test]
+fn tc_006_repeated_names() {
+    let mut names = ["A", "A"];
+    assert!(total_score(&mut names) == Some(3));
+}
