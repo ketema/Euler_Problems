@@ -1,0 +1,5 @@
+Package {
+    name: "prime_summation"
+    version: "0.1.0"
+    entry: "prime_summation.main"
+}
