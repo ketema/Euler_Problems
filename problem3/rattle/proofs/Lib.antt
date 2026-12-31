@@ -22,7 +22,7 @@ from Rattle.lpf.crate.needs use largest_prime_factor-loop-d-preserved-goal, larg
 pub ruleset default_tactic = (auto)
 
 pub largest_prime_factor-loop-d-preserved {𝓁} : largest_prime_factor-loop-d-preserved-goal {𝓁}
-largest_prime_factor-loop-d-preserved known = grind_qf
+largest_prime_factor-loop-d-preserved known = grind
 
 pub largest_prime_factor-returns {𝓁} : largest_prime_factor-returns-goal {𝓁}
-largest_prime_factor-returns known = grind_qf
+largest_prime_factor-returns known = grind
