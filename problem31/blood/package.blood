@@ -1,0 +1,5 @@
+Package {
+    name: "coin_sums"
+    version: "0.1.0"
+    entry: "coin_sums.main"
+}
